@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>À propos — MEDIA OFFICINE</title>
+  <meta name="description" content="Qui sommes-nous ? Mission, équipe et valeurs de MEDIA OFFICINE, le média du sell-out en pharmacie." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --border: #e5e8ec;
+      --text: #0f1419;
+      --text-soft: #3d4a5c;
+      --muted: #64748b;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --font-head: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --tracking-tight: -0.025em;
+      --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(135deg, #f0f4f8 0%, #f8fafc 50%, #f1f5f9 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 120% 80% at 20% 10%, rgba(13, 148, 136, 0.06), transparent 50%),
+        radial-gradient(ellipse 100% 70% at 80% 90%, rgba(139, 92, 246, 0.04), transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .wrap { max-width: 800px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    header .wrap { max-width: 100%; width: 100%; }
+    header {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(229, 232, 236, 0.6);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; gap: 20px; flex-wrap: nowrap; }
+    nav { flex: 1; min-width: 0; }
+    .logo {
+      font-family: var(--font-body);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo:hover { transform: scale(1.05); }
+    .logo-icon { height: 64px; width: 64px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.1)); mix-blend-mode: darken; }
+    .logo-text { font-size: 1.35rem; font-weight: 600; letter-spacing: 0.01em; color: #2B3338; display: inline-flex; align-items: baseline; }
+    .logo-media { color: #2B3338; font-weight: 600; }
+    .logo-text .logo-o,
+    .logo-rest { color: #2B3338; font-weight: 700; }
+    .logo-o { position: relative; display: inline-block; }
+    .logo-o::before {
+      content: '';
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 36px;
+      height: 16px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 16'%3E%3Cpath d='M 2 14 Q 10 4 18 14' stroke='%23a3e635' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M 2 14 Q 12 6 22 14' stroke='%23a3e635' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M 2 14 Q 14 8 26 14' stroke='%23a3e635' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      background-position: center;
+      pointer-events: none;
+      z-index: 1;
+    }
+    nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    nav a { color: var(--text-soft); text-decoration: none; font-size: 0.875rem; font-weight: 600; padding: 8px 16px; border-radius: var(--radius-sm); transition: all 0.3s; }
+    nav a:hover { color: var(--accent); background: rgba(13, 148, 136, 0.1); }
+    nav a.active { color: var(--accent); background: rgba(13, 148, 136, 0.12); }
+    .header-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; margin-left: 24px; padding-left: 24px; border-left: 1px solid rgba(229, 232, 236, 0.8); }
+    .header-actions a { font-size: 0.875rem; font-weight: 600; padding: 8px 18px; border-radius: var(--radius-sm); text-decoration: none; transition: all 0.3s; white-space: nowrap; }
+    .header-actions .btn-abonnements { color: var(--accent); background: rgba(13, 148, 136, 0.1); border: 1px solid rgba(13, 148, 136, 0.25); }
+    .header-actions .btn-login { background: linear-gradient(135deg, var(--accent) 0%, #14b8a6 100%); color: #fff; }
+    .header-actions .btn-logout { background: rgba(239, 68, 68, 0.1); color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.25); }
+    nav a.nav-mediaplanning { color: var(--accent-hover); font-weight: 700; background: linear-gradient(135deg, rgba(13, 148, 136, 0.15) 0%, rgba(20, 184, 166, 0.12) 100%); border: 1px solid rgba(13, 148, 136, 0.3); }
+    nav a.nav-mediaplanning:hover { color: #fff; background: linear-gradient(135deg, var(--accent) 0%, #14b8a6 100%); }
+    nav a.nav-mediaplanning .nav-badge { display: inline-block; font-size: 0.6rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; padding: 2px 6px; margin-left: 6px; background: var(--accent); color: #fff; border-radius: 4px; vertical-align: middle; }
+    @media (max-width: 768px) {
+      header .wrap { flex-wrap: wrap; }
+      .header-actions { order: 2; margin-left: 0; padding-left: 0; border-left: none; gap: 8px; }
+      .header-actions a { padding: 6px 14px; font-size: 0.8rem; }
+      nav { width: 100%; order: 3; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+      nav a { flex-shrink: 0; white-space: nowrap; }
+    }
+    .breadcrumb { padding: 20px 0 0; font-size: 0.875rem; color: var(--muted); }
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+    .breadcrumb span { margin: 0 8px; }
+    .page-hero { padding: 64px 0 48px; text-align: center; }
+    .page-hero .section-label { font-size: 0.875rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
+    .page-hero h1 { font-family: var(--font-head); font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 800; color: var(--text); margin-bottom: 16px; }
+    .page-hero p { font-size: 1.15rem; color: var(--text-soft); max-width: 600px; margin: 0 auto; }
+    .about-block { margin-bottom: 56px; }
+    .about-block h2 { font-family: var(--font-head); font-size: 1.5rem; font-weight: 700; color: var(--text); margin-bottom: 16px; }
+    .about-block p { color: var(--text-soft); margin-bottom: 12px; }
+    .about-values { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 32px; }
+    .about-value-card {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(229,232,236,0.6);
+      border-radius: var(--radius-sm);
+      padding: 24px;
+      text-align: center;
+    }
+    .about-value-card .icon { font-size: 2rem; margin-bottom: 12px; }
+    .about-value-card h3 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .about-value-card p { font-size: 0.9rem; color: var(--text-soft); margin: 0; }
+    .back-to-top {
+      position: fixed; bottom: 24px; right: 24px;
+      width: 48px; height: 48px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent) 0%, #14b8a6 100%);
+      color: #fff; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; box-shadow: 0 4px 16px rgba(13,148,136,0.4);
+      opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 90;
+    }
+    .back-to-top.visible { opacity: 1; visibility: visible; }
+    .back-to-top:hover { transform: translateY(-4px); }
+    footer {
+      padding: 48px 0;
+      border-top: 1px solid rgba(229,232,236,0.4);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(248,250,252,0.3) 100%);
+      margin-top: 80px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a href="index.html" class="logo">
+        <img src="logo-icon.png" alt="MEDIA OFFICINE" class="logo-icon" />
+        <span class="logo-text"><span class="logo-media">Media</span><span class="logo-o">O</span><span class="logo-rest">fficine</span></span>
+      </a>
+      <nav id="mainNav">
+        <a href="index.html"><span>Accueil</span></a>
+        <a href="mediaplanning.html" class="nav-mediaplanning"><span>Mediaplanning</span></a>
+        <a href="produits.html"><span>Fiche produit</span></a>
+        <a href="formation.html"><span>Produit en pub</span></a>
+        <a href="merchandising.html"><span>Merchandising</span></a>
+        <a href="apropos.html" class="active"><span>À propos</span></a>
+        <a href="contact.html"><span>Contact</span></a>
+      </nav>
+      <div class="header-actions">
+        <a href="abonnements.html" class="btn-abonnements">Abonnements</a>
+        <a href="connexion.html" id="loginBtn" class="btn-login">Se connecter</a>
+        <a href="#" id="logoutBtn" class="btn-logout" onclick="handleLogout(); return false;" style="display: none;">Déconnexion</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="index.html">Accueil</a>
+        <span>›</span>
+        <span>À propos</span>
+      </nav>
+    </div>
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="section-label">Qui sommes-nous</p>
+        <h1>À propos de MEDIA OFFICINE</h1>
+        <p>Le média professionnel qui centralise les campagnes publicitaires pharmaceutiques pour optimiser le sell-out en officine.</p>
+      </div>
+    </section>
+    <div class="wrap">
+      <div class="about-block">
+        <h2>Notre mission</h2>
+        <p>MEDIA OFFICINE est né d'un constat simple : l'information sur les campagnes publicitaires des médicaments et produits de santé est dispersée. Les pharmaciens doivent recomposer eux-mêmes le paysage publicitaire à partir de multiples sources — délégués médicaux, presse professionnelle, web — ce qui fait perdre du temps et des opportunités de vente.</p>
+        <p>Notre mission est de centraliser ces informations en un seul endroit, clair et à jour, pour que les pharmacies d'officine puissent aligner leur mise en avant sur les campagnes en cours et optimiser leur sell-out.</p>
+      </div>
+      <div class="about-block">
+        <h2>Pourquoi nous faire confiance</h2>
+        <p>Nous sommes une équipe de professionnels du secteur santé et du média, convaincus que la transparence et la simplicité servent à la fois les laboratoires et les officines. Notre plateforme est conçue pour être un outil du quotidien : rapide, fiable, orienté action.</p>
+      </div>
+      <div class="about-block">
+        <h2>Nos valeurs</h2>
+        <div class="about-values">
+          <div class="about-value-card">
+            <div class="icon">🎯</div>
+            <h3>Clarté</h3>
+            <p>Une information synthétique et facile à exploiter.</p>
+          </div>
+          <div class="about-value-card">
+            <div class="icon">🔄</div>
+            <h3>À jour</h3>
+            <p>Des données mises à jour régulièrement.</p>
+          </div>
+          <div class="about-value-card">
+            <div class="icon">🤝</div>
+            <h3>Proximité</h3>
+            <p>Un support et un accompagnement accessibles.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap">
+    <p>MEDIA OFFICINE — Le média du sell-out en pharmacie.<br />
+    <a href="contact.html">Contact</a> · <a href="mailto:contact@mediaofficine.fr">contact@mediaofficine.fr</a></p>
+  </footer>
+  <button class="back-to-top" id="backToTop" aria-label="Retour en haut">↑</button>
+  <script>
+    (function() {
+      var loginBtn = document.getElementById('loginBtn');
+      var logoutBtn = document.getElementById('logoutBtn');
+      if (localStorage.getItem('isLoggedIn') === 'true') {
+        if (loginBtn) loginBtn.style.display = 'none';
+        if (logoutBtn) logoutBtn.style.display = 'inline-block';
+      } else {
+        if (loginBtn) loginBtn.style.display = 'inline-block';
+        if (logoutBtn) logoutBtn.style.display = 'none';
+      }
+    })();
+    function handleLogout() {
+      localStorage.removeItem('isLoggedIn');
+      localStorage.removeItem('userType');
+      localStorage.removeItem('username');
+      localStorage.removeItem('rememberMe');
+      window.location.href = 'index.html';
+    }
+    (function(){
+      var btn = document.getElementById('backToTop');
+      window.addEventListener('scroll', function(){ btn.classList.toggle('visible', window.scrollY > 400); });
+      btn.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    })();
+  </script>
+</body>
+</html>

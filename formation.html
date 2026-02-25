@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formation — MEDIA OFFICINE</title>
+  <meta name="description" content="Formez-vous sur les médicaments mis en avant. Indications, mode d'emploi et conseils de dispensation pour optimiser votre conseil en officine." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --border: #e5e8ec;
+      --text: #0f1419;
+      --text-soft: #3d4a5c;
+      --muted: #64748b;
+      --accent: #0d9488;
+      --accent-hover: #0f766e;
+      --accent-light: #ccfbf1;
+      --badge-tv: #7c3aed;
+      --badge-tv-bg: #ede9fe;
+      --badge-presse: #c2410c;
+      --badge-presse-bg: #ffedd5;
+      --badge-digital: #0369a1;
+      --badge-digital-bg: #e0f2fe;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --font-head: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --tracking-tight: -0.025em;
+      --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(135deg, #f0f4f8 0%, #f8fafc 50%, #f1f5f9 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 120% 80% at 20% 10%, rgba(13, 148, 136, 0.06), transparent 50%),
+        radial-gradient(ellipse 100% 70% at 80% 90%, rgba(139, 92, 246, 0.04), transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    header .wrap { max-width: 100%; width: 100%; }
+
+    header {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(229, 232, 236, 0.6);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; gap: 20px; flex-wrap: nowrap; }
+    nav { flex: 1; min-width: 0; }
+    .logo {
+      font-family: var(--font-body);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo:hover { transform: scale(1.05); }
+    .logo-icon { height: 64px; width: 64px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.1)); mix-blend-mode: darken; }
+    .logo-text { font-size: 1.35rem; font-weight: 600; color: #2B3338; display: inline-flex; align-items: baseline; }
+    .logo-media { color: #2B3338; font-weight: 600; }
+    .logo-o { position: relative; display: inline-block; font-weight: 700; color: #2B3338; }
+    .logo-o::before {
+      content: '';
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 36px;
+      height: 16px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 16'%3E%3Cpath d='M 2 14 Q 10 4 18 14' stroke='%23a3e635' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M 2 14 Q 12 6 22 14' stroke='%23a3e635' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M 2 14 Q 14 8 26 14' stroke='%23a3e635' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      background-position: center;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .logo-rest { color: #2B3338; font-weight: 700; }
+    nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    nav a { color: var(--text-soft); text-decoration: none; font-size: 0.875rem; font-weight: 600; padding: 8px 16px; border-radius: var(--radius-sm); transition: all 0.3s; }
+    nav a:hover { color: var(--accent); background: rgba(13, 148, 136, 0.1); }
+    nav a.active { color: var(--accent); background: rgba(13, 148, 136, 0.12); }
+    nav a[href*="formation"]:hover { color: #059669; background: rgba(5, 150, 105, 0.1); }
+    .header-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; margin-left: 24px; padding-left: 24px; border-left: 1px solid rgba(229, 232, 236, 0.8); }
+    .header-actions a { font-size: 0.875rem; font-weight: 600; padding: 8px 18px; border-radius: var(--radius-sm); text-decoration: none; transition: all 0.3s; white-space: nowrap; }
+    .header-actions .btn-abonnements { color: var(--accent); background: rgba(13, 148, 136, 0.1); border: 1px solid rgba(13, 148, 136, 0.25); }
+    .header-actions .btn-login { background: linear-gradient(135deg, var(--accent) 0%, #14b8a6 100%); color: #fff; }
+    .header-actions .btn-logout { background: rgba(239, 68, 68, 0.1); color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.25); }
+    nav a.nav-mediaplanning { color: var(--accent-hover); font-weight: 700; background: linear-gradient(135deg, rgba(13, 148, 136, 0.15) 0%, rgba(20, 184, 166, 0.12) 100%); border: 1px solid rgba(13, 148, 136, 0.3); }
+    nav a.nav-mediaplanning:hover { color: #fff; background: linear-gradient(135deg, var(--accent) 0%, #14b8a6 100%); }
+    nav a.nav-mediaplanning .nav-badge { display: inline-block; font-size: 0.6rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; padding: 2px 6px; margin-left: 6px; background: var(--accent); color: #fff; border-radius: 4px; vertical-align: middle; }
+
+    .breadcrumb { padding: 20px 0 0; font-size: 0.875rem; color: var(--muted); }
+    .breadcrumb a { color: var(--accent); text-decoration: none; }
+    .breadcrumb span { margin: 0 8px; color: var(--muted); }
+
+    .page-hero {
+      padding: 56px 0 48px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(248, 250, 252, 0.5) 100%);
+      border-bottom: 1px solid rgba(229, 232, 236, 0.4);
+    }
+    .page-hero .section-label { font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 12px; }
+    .page-hero h1 { font-family: var(--font-head); font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 800; letter-spacing: var(--tracking-tight); color: var(--text); margin-bottom: 16px; }
+    .page-hero .subtitle { font-size: 1.125rem; color: var(--text-soft); max-width: 640px; margin: 0 auto; }
+
+    .formation-intro {
+      padding: 40px 0 32px;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 48px;
+      border-left: 4px solid var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+    .formation-intro p { margin: 0; color: var(--text-soft); line-height: 1.7; }
+    .formation-intro p + p { margin-top: 12px; }
+
+    .formation-grid { display: flex; flex-direction: column; gap: 32px; padding-bottom: 64px; }
+    .formation-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(229, 232, 236, 0.8);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.4s var(--ease-out-expo);
+    }
+    .formation-card:hover { box-shadow: var(--shadow-md); border-color: rgba(13, 148, 136, 0.2); }
+    .formation-card-header {
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.06) 0%, rgba(20, 184, 166, 0.03) 100%);
+      border-bottom: 1px solid rgba(229, 232, 236, 0.6);
+    }
+    .formation-card-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+    .formation-card-icon.tv { background: var(--badge-tv-bg); }
+    .formation-card-icon.presse { background: var(--badge-presse-bg); }
+    .formation-card-icon.digital { background: var(--badge-digital-bg); }
+    .formation-card-title { flex: 1; min-width: 200px; }
+    .formation-card-title h2 { font-size: 1.5rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .formation-card-title .lab { font-size: 0.875rem; color: var(--muted); font-weight: 600; }
+    .formation-card-badge {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .formation-card-badge.tv { background: var(--badge-tv-bg); color: var(--badge-tv); }
+    .formation-card-badge.presse { background: var(--badge-presse-bg); color: var(--badge-presse); }
+    .formation-card-badge.digital { background: var(--badge-digital-bg); color: var(--badge-digital); }
+
+    .formation-card-body { padding: 28px; }
+    .formation-block { margin-bottom: 24px; }
+    .formation-block:last-child { margin-bottom: 0; }
+    .formation-block h3 {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .formation-block h3::before {
+      content: '';
+      width: 4px;
+      height: 16px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .formation-block p, .formation-block ul { font-size: 0.9375rem; color: var(--text-soft); line-height: 1.7; margin: 0; }
+    .formation-block ul { margin-top: 8px; padding-left: 20px; }
+    .formation-block li { margin-bottom: 6px; }
+    .formation-block li:last-child { margin-bottom: 0; }
+    .formation-tips {
+      background: rgba(13, 148, 136, 0.06);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      margin-top: 12px;
+      border: 1px solid rgba(13, 148, 136, 0.15);
+    }
+    .formation-tips strong { color: var(--accent); font-size: 0.875rem; }
+
+    footer { padding: 48px 0; text-align: center; color: var(--muted); font-size: 0.9rem; background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(248, 250, 252, 0.3) 100%); margin-top: 32px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { color: var(--accent-hover); }
+    .back-to-top {
+      position: fixed; bottom: 24px; right: 24px;
+      width: 48px; height: 48px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent) 0%, #14b8a6 100%);
+      color: #fff; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; box-shadow: 0 4px 16px rgba(13, 148, 136, 0.4);
+      opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 90;
+    }
+    .back-to-top.visible { opacity: 1; visibility: visible; }
+    .back-to-top:hover { transform: translateY(-4px); }
+
+    @media (max-width: 768px) {
+      .formation-card-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a href="index.html" class="logo">
+        <img src="logo-icon.png" alt="MEDIA OFFICINE" class="logo-icon" />
+        <span class="logo-text"><span class="logo-media">Media</span><span class="logo-o">O</span><span class="logo-rest">fficine</span></span>
+      </a>
+      <nav id="mainNav">
+        <a href="index.html"><span>Accueil</span></a>
+        <a href="mediaplanning.html" class="nav-mediaplanning"><span>Mediaplanning</span></a>
+        <a href="produits.html"><span>Fiche produit</span></a>
+        <a href="formation.html" class="active"><span>Produit en pub</span></a>
+        <a href="merchandising.html"><span>Merchandising</span></a>
+        <a href="apropos.html"><span>À propos</span></a>
+        <a href="contact.html"><span>Contact</span></a>
+      </nav>
+      <div class="header-actions">
+        <a href="abonnements.html" class="btn-abonnements">Abonnements</a>
+        <a href="connexion.html" id="loginBtn" class="btn-login">Se connecter</a>
+        <a href="#" id="logoutBtn" class="btn-logout" onclick="handleLogout(); return false;" style="display: none;">Déconnexion</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="index.html">Accueil</a>
+        <span>›</span>
+        <span>Formation</span>
+      </nav>
+    </div>
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="section-label">Formation continue</p>
+        <h1>Formation sur les médicaments en campagne</h1>
+        <p class="subtitle">Apprenez à bien conseiller les patients sur les médicaments actuellement mis en avant par la publicité. Indications, posologie et conseils de dispensation.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="formation-intro">
+        <p><strong>Objectif de cette formation</strong> : vous permettre de maîtriser les médicaments en campagne publicitaire pour dispenser un conseil adapté et pertinent en officine. Chaque fiche présente ce qu'est le médicament, à quoi il sert, et comment le conseiller au patient.</p>
+      </div>
+
+      <div class="formation-grid">
+        <!-- Daflon -->
+        <article class="formation-card" id="daflon">
+          <div class="formation-card-header">
+            <div class="formation-card-icon tv">💊</div>
+            <div class="formation-card-title">
+              <h2>Daflon</h2>
+              <span class="lab">Servier</span>
+            </div>
+            <span class="formation-card-badge tv">En pub TV</span>
+          </div>
+          <div class="formation-card-body">
+            <div class="formation-block">
+              <h3>C'est quoi ?</h3>
+              <p>Daflon est un veinotonique à base de micronisé purifié de flavonoides (diosmine et hesperidine). Il agit sur la paroi veineuse pour améliorer le tonus et la perméabilité des capillaires.</p>
+            </div>
+            <div class="formation-block">
+              <h3>À quoi ça sert ?</h3>
+              <ul>
+                <li><strong>Jambes lourdes</strong> : sensation de lourdeur, impatiences</li>
+                <li><strong>Insuffisance veineuse chronique</strong> : varices, œdèmes des membres inférieurs</li>
+                <li><strong>Hémorroïdes</strong> : crise hémorroïdaire aiguë</li>
+              </ul>
+            </div>
+            <div class="formation-block">
+              <h3>Conseils de dispensation</h3>
+              <p>Prise orale, généralement 2 comprimés par jour (matin et soir) aux repas pour les jambes lourdes. En crise hémorroïdaire : 6 comprimés/jour pendant 4 jours puis 4/jour pendant 3 jours.</p>
+              <div class="formation-tips"><strong>Conseil sell-out :</strong> Proposer en association avec des bas de contention, surélévation des jambes, et activité physique régulière. Pic de demande en été (chaleur) et après les fêtes.</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Voltaren -->
+        <article class="formation-card" id="voltaren">
+          <div class="formation-card-header">
+            <div class="formation-card-icon tv">🧴</div>
+            <div class="formation-card-title">
+              <h2>Voltaren</h2>
+              <span class="lab">GSK</span>
+            </div>
+            <span class="formation-card-badge tv">En pub TV</span>
+          </div>
+          <div class="formation-card-body">
+            <div class="formation-block">
+              <h3>C'est quoi ?</h3>
+              <p>Voltaren est un anti-inflammatoire non stéroïdien (AINS) local à base de diclofénac. Il existe en gel pour application cutanée. Action anti-inflammatoire et antalgique au niveau du site d'application.</p>
+            </div>
+            <div class="formation-block">
+              <h3>À quoi ça sert ?</h3>
+              <ul>
+                <li><strong>Douleurs musculaires</strong> : courbatures, contractures, claquages légers</li>
+                <li><strong>Douleurs articulaires</strong> : arthrose, tendinites, entorses</li>
+                <li><strong>Traumatismes</strong> : coups, contusions sans plaie ouverte</li>
+              </ul>
+            </div>
+            <div class="formation-block">
+              <h3>Conseils de dispensation</h3>
+              <p>Application locale 3 à 4 fois par jour sur la zone douloureuse. Ne pas utiliser sur une plaie, une zone irritée ou infectée. Ne pas associer à un autre AINS par voie générale. Limiter à 21 jours maximum sans avis médical.</p>
+              <div class="formation-tips"><strong>Conseil sell-out :</strong> Rappeler que le gel doit être appliqué en fine couche et massé légèrement. Contre-indiqué chez la femme enceinte (3e trimestre) et en cas d'allergie aux AINS. Bon moment pour proposer un bandage en cas d'entorse.</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Strepsils -->
+        <article class="formation-card" id="strepsils">
+          <div class="formation-card-header">
+            <div class="formation-card-icon tv">🍬</div>
+            <div class="formation-card-title">
+              <h2>Strepsils</h2>
+              <span class="lab">GSK</span>
+            </div>
+            <span class="formation-card-badge tv">En pub TV</span>
+          </div>
+          <div class="formation-card-body">
+            <div class="formation-block">
+              <h3>C'est quoi ?</h3>
+              <p>Strepsils est une gamme de pastilles à sucer pour la gorge. Formules avec antiseptiques (amylmétacrésol, dichlorobenzylalcool) et parfois anesthésique local (lidocaïne) ou miel-citron. Action locale antiseptique et adoucissante.</p>
+            </div>
+            <div class="formation-block">
+              <h3>À quoi ça sert ?</h3>
+              <ul>
+                <li><strong>Maux de gorge légers</strong> : irritations, gêne à la déglutition</li>
+                <li><strong>Infections bucco-pharyngées mineures</strong> : associées au rhume</li>
+                <li><strong>Enrouement</strong> : voix enrouée ou cassée</li>
+              </ul>
+            </div>
+            <div class="formation-block">
+              <h3>Conseils de dispensation</h3>
+              <p>Une pastille à sucer toutes les 2 à 3 heures (max 12/jour pour les formules standard). Ne pas croquer. Réservé à l'adulte et l'enfant à partir de 6 ans selon la formule.</p>
+              <div class="formation-tips"><strong>Conseil sell-out :</strong> Pic saisonnier en automne-hiver. Proposer en association avec du paracétamol si fièvre, ou un sirop contre la toux si toux associée. Rappeler l'hydratation et le repos.</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Biafine -->
+        <article class="formation-card" id="biafine">
+          <div class="formation-card-header">
+            <div class="formation-card-icon presse">🩹</div>
+            <div class="formation-card-title">
+              <h2>Biafine</h2>
+              <span class="lab">Bayer</span>
+            </div>
+            <span class="formation-card-badge presse">En pub presse</span>
+          </div>
+          <div class="formation-card-body">
+            <div class="formation-block">
+              <h3>C'est quoi ?</h3>
+              <p>Biafine est une émulsion cutanée à base de trolamine. Elle favorise la réparation cutanée et a une action apaisante sur les lésions superficielles de la peau. Connue pour son efficacité depuis des décennies.</p>
+            </div>
+            <div class="formation-block">
+              <h3>À quoi ça sert ?</h3>
+              <ul>
+                <li><strong>Brûlures superficielles</strong> : du 1er degré (coups de soleil) et du 2e degré superficiel</li>
+                <li><strong>Irritations cutanées</strong> : érythème, gerçures, petites plaies</li>
+                <li><strong>Radiodermite</strong> : suite à une radiothérapie</li>
+              </ul>
+            </div>
+            <div class="formation-block">
+              <h3>Conseils de dispensation</h3>
+              <p>Appliquer en couche fine sur la zone lésée, 2 à 4 fois par jour. Peut être recouverte d'un pansement. Ne pas utiliser sur des brûlures profondes, des plaies infectées ou des lésions étendues sans avis médical.</p>
+              <div class="formation-tips"><strong>Conseil sell-out :</strong> Indispensable en été pour les coups de soleil. Proposer en prévention avant les vacances. Associer à une crème solaire haute protection. Bon à avoir en stock toute l'année pour les brûlures domestiques.</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Humex -->
+        <article class="formation-card" id="humex">
+          <div class="formation-card-header">
+            <div class="formation-card-icon digital">🫧</div>
+            <div class="formation-card-title">
+              <h2>Humex</h2>
+              <span class="lab">Bouchara Recordati</span>
+            </div>
+            <span class="formation-card-badge digital">En pub digitale</span>
+          </div>
+          <div class="formation-card-body">
+            <div class="formation-block">
+              <h3>C'est quoi ?</h3>
+              <p>Humex est une gamme de médicaments pour la toux et les maux de gorge. Formules sirop ou pastilles, selon les références : antitussif, expectorant, ou associant antiseptique pour la gorge. Plusieurs spécialités (Humex Toux Sèche, Toux Grasses, Maux de gorge…).</p>
+            </div>
+            <div class="formation-block">
+              <h3>À quoi ça sert ?</h3>
+              <ul>
+                <li><strong>Toux sèche</strong> : toux irritative, quinte de toux</li>
+                <li><strong>Toux grasse</strong> : facilitation de l'expectoration</li>
+                <li><strong>Maux de gorge</strong> : irritations, infections mineures</li>
+              </ul>
+            </div>
+            <div class="formation-block">
+              <h3>Conseils de dispensation</h3>
+              <p>Posologie variable selon la spécialité (sirop : cuillère-mesure 3 fois/jour, pastilles : selon la formule). Ne pas utiliser au-delà de 5 jours sans avis médical. Contre-indiqué chez l'enfant de moins de 6 ans pour certaines formules.</p>
+              <div class="formation-tips"><strong>Conseil sell-out :</strong> Bien distinguer toux sèche et toux grasse pour orienter vers la bonne spécialité. Pic en automne-hiver. Associer à du paracétamol si fièvre. Rappeler l'hydratation.</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Arnigel -->
+        <article class="formation-card" id="arnigel">
+          <div class="formation-card-header">
+            <div class="formation-card-icon digital">🌿</div>
+            <div class="formation-card-title">
+              <h2>Arnigel</h2>
+              <span class="lab">Boiron</span>
+            </div>
+            <span class="formation-card-badge digital">En pub digitale</span>
+          </div>
+          <div class="formation-card-body">
+            <div class="formation-block">
+              <h3>C'est quoi ?</h3>
+              <p>Arnigel est un gel à base d'Arnica montana (arnica), plante médicinale traditionnelle. Médicament homéopathique sous forme de gel pour application locale. Action sur les traumatismes et les hématomes.</p>
+            </div>
+            <div class="formation-block">
+              <h3>À quoi ça sert ?</h3>
+              <ul>
+                <li><strong>Coups et bleus</strong> : ecchymoses, hématomes</li>
+                <li><strong>Traumatismes mineurs</strong> : entorses légères, contusions</li>
+                <li><strong>Douleurs musculaires</strong> : après un effort ou un choc</li>
+              </ul>
+            </div>
+            <div class="formation-block">
+              <h3>Conseils de dispensation</h3>
+              <p>Appliquer 2 à 4 fois par jour sur la zone concernée, en massage léger. Ne pas utiliser sur une plaie ouverte, une lésion cutanée, ni près des yeux. Réservé à l'adulte et l'enfant à partir de 3 ans.</p>
+              <div class="formation-tips"><strong>Conseil sell-out :</strong> Alternative douce aux AINS locaux pour les patients qui les évitent. Très demandé par les sportifs et les parents pour les enfants. Peut être associé à l'Arnica en granules en prise orale pour un effet global.</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>MEDIA OFFICINE — Le média du sell-out en pharmacie.<br />
+    <a href="index.html">Accueil</a> · <a href="apropos.html">À propos</a> · <a href="contact.html">Contact</a> · <a href="mailto:contact@mediaofficine.fr">contact@mediaofficine.fr</a></p>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Retour en haut">↑</button>
+
+  <script>
+    (function() {
+      var loginBtn = document.getElementById('loginBtn');
+      var logoutBtn = document.getElementById('logoutBtn');
+      if (localStorage.getItem('isLoggedIn') === 'true') {
+        if (loginBtn) loginBtn.style.display = 'none';
+        if (logoutBtn) logoutBtn.style.display = 'inline-block';
+      } else {
+        if (loginBtn) loginBtn.style.display = 'inline-block';
+        if (logoutBtn) logoutBtn.style.display = 'none';
+      }
+    })();
+    function handleLogout() {
+      localStorage.removeItem('isLoggedIn');
+      localStorage.removeItem('userType');
+      localStorage.removeItem('username');
+      localStorage.removeItem('rememberMe');
+      window.location.href = 'index.html';
+    }
+    (function() {
+      var btn = document.getElementById('backToTop');
+      if (btn) {
+        window.addEventListener('scroll', function() { btn.classList.toggle('visible', window.scrollY > 400); });
+        btn.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      }
+    })();
+  </script>
+</body>
+</html>
